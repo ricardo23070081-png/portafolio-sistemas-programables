@@ -284,6 +284,124 @@ Este trabajo realizado en esta unidad nos ofreció la oportunidad de vivir el pr
 
 ---
 
-## 📌 Unidad 3:
+## 📌 Unidad 3: Microcontroladores
 ### Competencias
 #### Específica(s):
+- Identifica las características eléctricas de un
+microcontrolador.
+- Conoce la arquitectura interna del
+microcontrolador.
+- Comprende la estructura de registros del
+microcontrolador.
+- Analiza dispositivos de entrada/salida y
+puertos del microcontrolador.
+#### Genericas:
+- Capacidad de aplicar los conocimientos en la
+práctica
+- Capacidad de abstracción, análisis y síntesis
+- Capacidad para tomar decisiones
+---
+### 📝 Actividad 1: Competencia de Robótica (Carrera de Prototipos)
+- **Fecha de entrega:** 25/11/2026
+- **Descripción:** Competencia oficial de carreras con robots móviles desarrollados durante el curso, evaluando en pista el rendimiento mecánico, la estabilidad de tracción y la respuesta del sistema de control remoto frente a otros prototipos.
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/competencia_U3.jpg)
+#### Video 📹
+https://drive.google.com/file/d/1hvhDTNxiZ4w6ZZiZYlaaoSdd18YzL-07/view?usp=sharing
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *La participación en la competencia permitió trasladar los cálculos teóricos de diseño mecánico y electrónica a un entorno dinámico y real. El principal aprendizaje fue comprender la estrecha relación entre el centro de gravedad, la distribución de peso y la tracción: un prototipo potente no es eficiente si pierde adherencia en las curvas. Asimismo, se reforzó la importancia de la latencia y estabilidad en la comunicación del control remoto bajo condiciones de interferencia y alta exigencia, demostrando que la integración armónica entre hardware y control es clave para la confiabilidad del sistema.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante las pruebas en pista se identificó una pérdida parcial de tracción en curvas cerradas a alta velocidad (subviraje), además de ligeras caídas de voltaje en los motores durante aceleraciones bruscas que afectaban la respuesta inmediata del control. Para corregir estas limitaciones en futuras iteraciones, se propone redistribuir el peso de la batería para bajar el centro de gravedad junto con el uso de neumáticos de mayor adherencia. A nivel electrónico y de control, la mejora clave consiste en aislar la alimentación de la etapa de lógica respecto a la de potencia mediante reguladores independientes, e implementar rampas de aceleración progresivas mediante PWM para evitar el patinaje de las ruedas al arrancar..*
+---
+### 📝 Actividad 2: Prácticas de laboratorio: Simulador de MicroPython en línea
+- **Fecha de entrega:** 17/11/2026
+- **Descripción:** Programación y simulación en Wokwi de dos aplicaciones en MicroPython ejecutadas sobre un microcontrolador ESP32:
+
+- Gestión de salidas digitales para la conmutación periódica de un LED con intervalos de 0.5 s.
+
+-  Sistema de seguridad básico basado en un sensor de movimiento PIR que dispara una alarma acústica mediante un buzzer al detectar presencia.
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-0.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-1.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-2.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-3.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-4.png)
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *Esta práctica permitió comprender los fundamentos de la programación de sistemas embebidos en MicroPython mediante el manejo de pines de propósito general (GPIO) como entradas y salidas digitales en el ESP32. El uso del entorno de simulación Wokwi facilitó la validación rápida de la lógica de programación y las conexiones electrónicas antes de pasar a un montaje físico, demostrando cómo el control de tiempos de ejecución (sleep) y la lectura de eventos externos (como el disparo de un sensor PIR) son la base para desarrollar sistemas interactivos y de automatización en tiempo real.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante la simulación se detectó que el uso de retardos bloqueantes (time.sleep()) detiene por completo la ejecución del procesador, lo que puede retrasar la lectura del sensor PIR si el sistema crece en complejidad, además de notar que el tiempo de retención propio del sensor PIR puede mantener activa la alarma más tiempo del deseado. Para mejorar el diseño, se propone sustituir las esperas bloqueantes por interrupciones de hardware (IRQ) o temporizadores asíncronos que permitan una respuesta inmediata sin congelar el programa, así como añadir un indicador visual (LED de estado) y un botón de rearme o silencio manual para tener mayor control sobre la alerta sonora.*
+---
+### 📝 Actividad 3: Taller de MicroPython. Sesión 1 (Flasheo de Firmware en ESP32)
+- **Fecha de entrega:** 17/11/26
+- **Descripción:** Configuración y despliegue del firmware de MicroPython en una placa física ESP32 utilizando la utilidad esptool. El flujo de trabajo abarcó la limpieza total de la memoria flash, el flasheo del binario (.bin) correspondiente al intérprete, la carga del script .py previamente validado en Wokwi y la implementación del circuito físico en protoboard.
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-5.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-6.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-7.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-8.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-9.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-10.png)
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *La transición del entorno virtual de Wokwi al hardware físico permitió comprender a bajo nivel cómo se prepara un microcontrolador desde cero para ejecutar código interpretado. El uso de esptool evidenció la importancia de limpiar la memoria flash antes de grabar el firmware (.bin) para evitar conflictos de direcciones o archivos residuales. Además, llevar el circuito a una protoboard física reafirmó la diferencia entre una simulación ideal y la realidad electrónica, destacando la necesidad de verificar la continuidad, la polaridad de los componentes y la correcta asignación de los pines físicos del ESP32.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante el despliegue en hardware se presentaron inconvenientes habituales en la comunicación serial, como errores de conexión al iniciar el flasheo por no mantener presionado el botón BOOT en el momento exacto o por seleccionar un puerto COM ocupado, además de discrepancias menores entre la numeración de pines del diagrama virtual y la serigrafía de la placa física. Para optimizar futuros montajes, se propone automatizar los comandos de borrado y flasheo mediante un script de consola para reducir errores manuales, verificar previamente los controladores USB-Serial (CP210x/CH340) y documentar un mapa de pines (pinout) específico de la placa utilizada antes de energizar el circuito.*
+---
+### 📝 Actividad 4: Práctica de Sensor PIR con MicroPython y ESP32
+- **Fecha de entrega:** 19/11/26
+- **Descripción:** Implementación en circuito físico y validación en tiempo real de un sistema de detección de movimiento con sensor PIR y ESP32 programado en MicroPython, disparando señales visuales y sonoras ante cualquier presencia en el entorno.
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-11.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-12.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-13.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-14.png)
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *La implementación física del detector de presencia consolidó la integración completa entre sensores, procesamiento lógico y actuadores en un entorno real. El aprendizaje principal radicó en comprender el comportamiento físico del sensor PIR, el cual requiere un breve tiempo de estabilización térmica al encenderse y posee potenciómetros integrados para calibrar manualmente la sensibilidad y el tiempo de retención de la señal. Asimismo, se comprobó la importancia de gestionar una alimentación estable (5V para el módulo PIR y niveles lógicos de 3.3V seguros para el ESP32) para garantizar lecturas confiables sin falsas alarmas.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante las pruebas en entorno real se observaron falsos disparos iniciales provocados por el periodo de calibración del sensor PIR al energizar el circuito y por fluctuaciones eléctricas causadas por cables jumper flojos en la protoboard, además de que la alerta sonora resultaba intrusiva al mantenerse activa de forma continua mientras persistía el pulso alto del sensor. Para perfeccionar el prototipo, se propone incorporar en el código de MicroPython una rutina de espera inicial (warm-up de 30 a 60 segundos) antes de habilitar la alarma, soldar las conexiones en una placa perforada (PCB) para eliminar falsos contactos y modular la alerta sonora mediante pulsos intermitentes con opción de notificación remota vía Wi-Fi.*
+---
+### 📝 Actividad 5: Taller de MQTT (Sensor PIR y Buzzer vía Broker HiveMQ)
+- **Fecha de entrega:** 19/11/26
+- **Descripción:** Este proyecto permitió dar el salto de un sistema embebido aislado a un nodo conectado del Internet de las Cosas (IoT), comprendiendo la eficiencia del protocolo ligero MQTT para la telemetría en tiempo real. El principal aprendizaje fue integrar la conectividad inalámbrica con la gestión de periféricos locales: estructurar los datos en formato JSON (ujson) facilita la interoperabilidad con plataformas en la nube, mientras que el uso de modulación por ancho de pulso (PWM) demostró cómo controlar con precisión la frecuencia de un buzzer pasivo para generar tonos definidos sin depender de osciladores externos.
+- **Estatus de entrega:** Entregado.
+
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-15.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-16.png)
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *Esta práctica permitió comprender los fundamentos de la programación de sistemas embebidos en MicroPython mediante el manejo de pines de propósito general (GPIO) como entradas y salidas digitales en el ESP32. El uso del entorno de simulación Wokwi facilitó la validación rápida de la lógica de programación y las conexiones electrónicas antes de pasar a un montaje físico, demostrando cómo el control de tiempos de ejecución (sleep) y la lectura de eventos externos (como el disparo de un sensor PIR) son la base para desarrollar sistemas interactivos y de automatización en tiempo real.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante las pruebas de conectividad se detectó que las microdesconexiones de la red Wi-Fi o del broker MQTT público podían provocar excepciones en tiempo de ejecución (OSError) que detenían el ciclo principal del programa, además de generar un tráfico innecesario al publicar mensajes repetitivos en cada iteración del bucle aunque el estado del sensor no hubiera cambiado. Para robustecer el sistema, se propone implementar bloques de manejo de excepciones (try-except) con rutinas de reconexión automática, aplicar una lógica de publicación por cambio de estado (reportar solo cuando ocurra la transición de 0 a 1 o viceversa) y migrar hacia un broker privado con autenticación y cifrado TLS para garantizar la seguridad de los datos.*
+---
+### 📝 Actividad 6: Publicar / Suscribir MQTT (Monitoreo y Control Remoto de Foco en Físico)
+- **Fecha de entrega:** 19/11/26
+- **Descripción:** Despliegue en hardware real de una arquitectura IoT bidireccional sobre ESP32 con MicroPython y protocolo MQTT. El nodo transmite telemetría ambiental y el estatus operativo hacia el broker, mientras escucha simultáneamente un tópico de comandos para conmutar (on/off) una luminaria real de corriente alterna mediante un módulo relevador, operando de forma remota desde una laptop a través del cliente web de HiveMQ.
+#### 📸 Evidencias / Capturas
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-17.png)
+![Captura de pantalla de la Tarea 1](imagenes/imagen_u3-18.png)
+#### 💡 Reflexión sobre aprendizajes obtenidos
+> **¿Qué aprendizajes obtuve de la actividad?**  
+> *Este proyecto consolidó el dominio de la comunicación bidireccional en el Internet de las Cosas (IoT), demostrando cómo un microcontrolador puede actuar simultáneamente como emisor de telemetría y receptor de órdenes en tiempo real mediante suscripciones MQTT (callbacks). El aprendizaje más relevante fue comprender el acoplamiento seguro entre la electrónica digital de bajo voltaje (3.3V del ESP32) y cargas reales de potencia en corriente alterna (110V/220V) utilizando aislamiento electromecánico mediante relevadores, cerrando el ciclo completo de control remoto desde una interfaz web en la nube hasta un actuador físico.*
+
+#### 🛠️ Análisis de errores y propuesta de mejora
+> **¿Qué errores cometí y cómo puedo mejorar aún más la actividad?**  
+> *Durante las pruebas de conmutación con carga real se observó que la activación de la bobina del relevador puede generar picos de ruido electromagnético o ligeras caídas de tensión capaces de interferir con la estabilidad Wi-Fi del ESP32, sumado a que la falta de persistencia de estado hacía que el foco perdiera su última configuración tras un corte eléctrico. Para llevar el prototipo a un nivel industrial o domótico confiable, se propone utilizar módulos relevadores con optoacoplador y fuente de alimentación aislada, implementar mensajes retenidos (Retained Messages) en el broker MQTT para conservar el último estado tras un reinicio y desarrollar un tablero visual personalizado (Node-RED o web app) en lugar de depender de un cliente de pruebas genérico.*
+
+---
+
+## 🎯 Conclusión y Reflexión Final de la Unidad 3
+El cierre de la Unidad 3 en la asignatura de Sistemas Programables representó una evolución integral desde la validación mecánica y de control en la competencia de robótica móvil hasta el despliegue de soluciones conectadas dentro del ecosistema del Internet de las Cosas (IoT) empleando MicroPython sobre la placa ESP32. A lo largo de este parcial se consolidó el flujo completo de ingeniería embebida, iniciando con el prototipado virtual en Wokwi para luego migrar al hardware real mediante el flasheo de firmware con esptool, el manejo de pines GPIO, sensores PIR y señales PWM. Asimismo, se dominó la conectividad Wi-Fi y la comunicación en tiempo real con la nube a través del protocolo MQTT (HiveMQ) utilizando estructuras JSON y gestionando parámetros críticos de red como la unicidad del client_id. Todo este aprendizaje culminó exitosamente en la implementación de un sistema bidireccional capaz de conmutar una carga real de corriente alterna de forma remota, demostrando la capacidad de integrar software, electrónica digital y etapas de potencia para crear dispositivos inteligentes conectados a Internet.
